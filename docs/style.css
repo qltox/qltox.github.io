@@ -200,6 +200,8 @@ footer{border-top:1px solid var(--rule);padding:64px 0 46px;position:relative;z-
 .links{display:flex;gap:26px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
 .links a{border-bottom:1px solid transparent;transition:.2s}
 .links a:hover{border-color:var(--ink-2)}
+.links a.gh{display:inline-flex;align-items:center;gap:7px}
+.links a.gh svg{width:14px;height:14px;fill:currentColor;flex:none}
 .colophon{margin-top:46px;padding-top:20px;border-top:1px solid var(--rule);
           display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);flex-wrap:wrap;gap:10px}
 
