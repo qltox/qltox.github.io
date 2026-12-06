@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记 · QL.Tox</title>
+<meta name="description" content="论文 Figure 复现、大样本文献与个体数据的可比性、读文献时错判的复盘。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QL.Tox">
+<meta property="og:title" content="笔记 · QL.Tox">
+<meta property="og:description" content="论文 Figure 复现、大样本文献与个体数据的可比性、读文献时错判的复盘。">
+<meta property="og:image" content="assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到内容</a>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><i></i>QL.Tox</a>
+    <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav id="site-nav">
+      <a href="index.html#research">研究</a>
+      <a href="index.html#evidence">证据</a>
+      <a href="index.html#log">近期</a>
+      <a href="index.html#contact">联系</a>
+    </nav>
+    <div class="right">
+      <a class="icon" href="index.html#contact" title="联系" aria-label="联系">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.6" y="3.4" width="12.8" height="9.2" rx="1.2"/><path d="m2.4 4.6 5.6 4 5.6-4"/></svg>
+      </a>
+      <a class="cv" href="cv.html">CV</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap art">
+    <div class="kicker"><span>笔记 · 文献与复现</span><em></em></div>
+    <h1 class="page-title">把过程记下来，半年后还能看懂</h1>
+    <p class="page-lede">和两篇研究用同一张记录卡，只是问题更小：一次失败的排查、一张图怎么画、一篇文献怎么读。</p>
+  </div>
+
+  <div class="wrap">
+    <div class="read">
+
+      <article class="entry" id="note-1">
+        <div class="entry-head">
+          <span class="idx">笔记 01 · 复现</span>
+          <h3><a href="research/nee.html">一篇 Figure，我能不能自己算出来</a></h3>
+          <span class="field">已整理成研究 02</span>
+        </div>
+        <div class="block">
+          <span class="block-label">问题</span>
+          <p class="q">别人用复杂模型算出的三个数，用公开数据能不能近似重算出来？</p>
+        </div>
+        <div class="block">
+          <span class="block-label">结论</span>
+          <p>方向对、排序对、两阶段之差也对；绝对值小约四成，区间窄四倍。同一份数据换五种加权口径，总体值从 −0.065 到 −0.272 天/年。</p>
+        </div>
+        <p class="meta-line">2026-11 · 这份笔记已经按六段模板重排，成了研究 02：<a href="research/nee.html" style="color:var(--green)">读完整记录 →</a></p>
+      </article>
+
+      <article class="entry" id="note-2">
+        <div class="entry-head">
+          <span class="idx">笔记 02 · 读文献</span>
+          <h3>一篇大样本论文，和四只鸟的数据接得上吗</h3>
+          <span class="field">生态学文献</span>
+        </div>
+
+        <div class="block">
+          <span class="block-label">问题</span>
+          <p class="q">那篇论文整合了几百个物种、几十年的迁徙时间数据。手上四只鸟、每只一个年度周期，两边能不能互相验证？</p>
+        </div>
+
+        <div class="block">
+          <span class="block-label">结论</span>
+          <p>不能。尺度差得太多。n=1 算不出斜率，四只鸟既证实不了也证伪不了它。</p>
+          <p>但有三处接得上：季节要拆开算；两边都在「从序列里提取看不见的状态」；论文的方向性预测，在东亚大型水鸟身上还没有检验。</p>
+        </div>
+
+        <div class="block">
+          <span class="block-label">做法</span>
+          <p>把两边逐条对一遍，分成三类：真交集、看着像但接不上、可以借用的方法。</p>
+          <ul class="note-list">
+            <li><b>真交集</b>：论文把一年拆成繁殖前和繁殖后分别算；我们的季节边界本来就是按离开家域、到达住下划的。我们还用 3 态 HMM 把点序列分成状态，论文用模型把物种间差异分成「能解释的」和「剩下的」，都是先扣掉结构再看剩余。</li>
+            <li><b>不连通</b>：因变量不同（种群趋势 vs 保护区内待几天）；论文只有日期没有空间，我们有哪天在哪个坐标、停在哪块湿地。</li>
+            <li><b>可借用</b>：把秋季当独立响应变量；用「春到日期 − 秋离日期」的差值说话，这个差值等于繁殖季长度，比两个日期好懂。</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <span class="block-label">记录</span>
+          <p>我们自己踩过的两个坑，能解释大样本数据的噪声来源。</p>
+          <p>一是时区：八小时差会让日期整体偏一天。二是阈值：「迁徙日」的定义换一下，到达日期就挪一两天。那篇论文汇编的几千条记录来自上百项研究，每项对「到达日期」的定义都不一样，误差累积到几天这个量级。它报的效应量只有零点零几天/年，五十年才四五天，在几天噪声上找几天的差异，已经是这类数据能做到的极限。</p>
+          <p>反过来看，把一只鸟的轨迹精确到天、把判定阈值写清楚，这件事本身就有价值。</p>
+        </div>
+        <p class="meta-line">2026-11</p>
+      </article>
+
+      <article class="entry" id="note-3">
+        <div class="entry-head">
+          <span class="idx">笔记 03 · 复盘</span>
+          <h3>读错了三处，我都留着</h3>
+          <span class="field">复盘</span>
+        </div>
+
+        <div class="block">
+          <span class="block-label">问题</span>
+          <p class="q">读文献时哪几处最容易出错？错在哪一步？</p>
+        </div>
+
+        <div class="block">
+          <span class="block-label">结论</span>
+          <p>三处：把译文丢的负号当成原文自相矛盾；把效应量说得太小；把方法说明当成作者自承因果不明。</p>
+          <p>三处都是因为当时只有中文译文。拿到原文逐条核对后才改过来。</p>
+        </div>
+
+        <div class="block">
+          <span class="block-label">做法</span>
+          <p>先照译文写一遍；拿到 PDF 后回到英文原文逐条核；核出来的差异不删，连同当时的错误判断一起留在笔记里。</p>
+        </div>
+
+        <div class="block">
+          <span class="block-label">记录</span>
+          <p>教训比结论值钱：二手译文的数字不能拿来挑原文的错。想找人家的毛病，手上必须有原文。</p>
+          <p>还有两处没把握的，也留着：理论模型假定「迁徙时长不变」，早走十天就等于早到十天，全文没有用数据检验过；「体型冲突」那一段是我自己的推理，论文里一个字没提。</p>
+        </div>
+        <p class="meta-line">2026-11</p>
+      </article>
+
+      <div class="pager">
+        <a href="index.html#evidence"><span class="d">← 返回</span><span class="t">能点开的部分</span></a>
+        <a href="research/white-stork.html"><span class="d">去看研究 →</span><span class="t">四只东方白鹳的迁徙轨迹与越冬保护</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="big">想聊聊，随时写信。</p>
+        <p>如果你在做相关方向，或者想纠正我某个判断，都欢迎。这个站会一直改。</p>
+      </div>
+      <div class="links">
+        <a href="mailto:18579756802@163.com">邮箱</a>
+        <a href="https://github.com/tingquanluo" target="_blank" rel="noopener">tingquanluo</a>
+        <a href="cv.html">CV</a>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 QL.Tox · 内容为个人记录，转载请注明</span>
+      <span>Built with HTML / CSS / JS · 无框架、无追踪</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

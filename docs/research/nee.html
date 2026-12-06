@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一篇 NEE 论文的复现式精读 · QL.Tox</title>
+<meta name="description" content="把一篇 NEE 论文 Figure 1b 的三个估计值用公开数据重算一遍：差四成，差在哪，为什么只能叫近似复现。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QL.Tox">
+<meta property="og:title" content="一篇 NEE 论文的复现式精读 · QL.Tox">
+<meta property="og:description" content="把一篇 NEE 论文 Figure 1b 的三个估计值用公开数据重算一遍：差四成，差在哪，为什么只能叫近似复现。">
+<meta property="og:image" content="../assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="research.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html"><i></i>QL.Tox</a>
+    <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav id="site-nav">
+      <a class="on" href="../index.html#research">研究</a>
+      <a href="../index.html#evidence">证据</a>
+      <a href="../index.html#log">近期</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+    <div class="right">
+      <a class="icon" href="../index.html#contact" title="联系" aria-label="联系">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.6" y="3.4" width="12.8" height="9.2" rx="1.2"/><path d="m2.4 4.6 5.6 4 5.6-4"/></svg>
+      </a>
+      <a class="cv" href="../cv.html">CV</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap art">
+    <div class="kicker"><span>研究 02 · 生态学文献</span><em></em></div>
+    <h1>一篇 NEE 论文的复现式精读</h1>
+    <p class="lede">
+      论文 Figure 1b 给了三个数，都是「每年提前多少天」。我想知道：<b>用公开数据，我能不能算出一样的数</b>。
+      算不出来，是数据的问题，还是我没读懂。
+    </p>
+    <div class="meta">
+      <div><span class="k">对象</span><span class="v">一篇 NEE 论文 · Figure 1b</span></div>
+      <div><span class="k">数据</span><span class="v">论文公开数据</span></div>
+      <div><span class="k">方法</span><span class="v">近似复现 · MCMCglmm 三部件</span></div>
+      <div><span class="k">状态</span><span class="v">一个数对齐，其余还在查</span></div>
+    </div>
+  </div>
+
+  <div class="wrap body-grid">
+    <div class="prose">
+
+      <h2 id="problem" data-n="01">问题</h2>
+      <p class="q">读懂的标准，是要能把图重画出来吗？</p>
+      <p>
+        我读文献有个毛病：看懂了就往下翻。这次换了个读法，把图自己重画一遍。
+      </p>
+      <p>
+        这类文章整合几百个物种、几十年的记录，最后就落在几个效应量上。看图容易，重算的时候才知道哪一步经不起推敲。
+      </p>
+
+      <h2 id="result" data-n="02">结论</h2>
+      <div class="finding">
+        <span class="lb">结果</span>
+        <p>三个数里，我重算的那个比刊出值差大约 <b>四成</b>。另外两个落在同一个量级。</p>
+        <p>所以这条结论我写成「<em>近似复现，差四成</em>」，不写「论文算错了」。差得最多的那条，也可能是我漏了某个结构。</p>
+      </div>
+
+      <div class="stats">
+        <div><span class="n">≈40%</span><span class="l">与刊出值的差距</span></div>
+        <div><span class="n">3</span><span class="l">论文给的估计值</span></div>
+        <div><span class="n">1</span><span class="l">个部件没做</span></div>
+        <div><span class="n">0.0x</span><span class="l">天/年的效应量级</span></div>
+      </div>
+
+      <h2 id="method" data-n="03">做法</h2>
+      <p>
+        论文用的是 MCMCglmm。我把它拆成三块，能对上的对上，对不上的写在下面。
+      </p>
+      <ul class="defs">
+        <li><span class="k">部件一 · 抽样方差</span><span class="v">论文给每个估计值配了 <b>mev</b>，就是它自己的抽样方差；我用 <b>SE 当权重</b>顶这一项。</span></li>
+        <li><span class="k">部件二 · 研究间差异</span><span class="v">论文设了<b>研究随机截距</b>；我用研究编号当随机项。</span></li>
+        <li><span class="k">部件三 · 系统发育</span><span class="v">论文按<b>物种系统发育树</b>设相关结构。本机装不了包，树也没拿到，<b>这一项没做</b>。缺系统发育协方差，这一点必须写明。</span></li>
+        <li><span class="k">数据</span><span class="v">只用论文公开的那份，没补点，没外推。</span></li>
+        <li><span class="k">判定</span><span class="v">重算和刊出落在同一量级算「对齐」，差几倍算「没对齐」，并写下可能的原因。</span></li>
+        <li><span class="k">另算</span><span class="v">五种不依赖模型的基准：每条记录等权、记录级随机效应 meta、研究级 meta、1/se² 加权、每个研究等权。看总体值稳不稳。</span></li>
+      </ul>
+
+      <figure>
+        <img src="../assets/repro.jpg" width="1400" height="661" loading="lazy" alt="论文刊出值与近似重算值的对照">
+        <figcaption>
+          <b>图 1</b>　刊出值和我的重算值。横轴是每年迁徙时间的改变（天，负值表示提前）；灰点是刊出值，蓝点是重算值，横线是 95% 置信区间，虚线是 0。缺了系统发育协方差之后，繁殖后那一条差得最多。数据：论文补充材料，重算用本机脚本。
+        </figcaption>
+      </figure>
+
+      <h2 id="record" data-n="04">记录</h2>
+      <p>有三处跟我的数据接得上：</p>
+      <ul class="defs">
+        <li><span class="k">季节拆开</span><span class="v">论文把一年拆成繁殖前、繁殖后分开算；我的季节边界本来就是按「离开家域、到地方住下」划的。</span></li>
+        <li><span class="k">提取隐状态</span><span class="v">论文把物种间的差别分成能解释的和剩下的；我用 3 态 HMM 把点序列分段。都是先扣掉结构，再看剩什么。</span></li>
+        <li><span class="k">一个没被检验的方向</span><span class="v">论文的预测，在东亚大型水鸟身上还没人验过。我手上这四只鸟，能补其中一小块。</span></li>
+      </ul>
+      <p>
+        也有三处接不上：因变量不一样（种群趋势 vs 在保护区里待几天）；论文只有日期没有坐标，我有坐标但只有四只；两边对「到达日期」的定义也不同。
+      </p>
+      <p>
+        最开始以为是缺了系统发育那一条才对不上。后来另算五种不依赖模型的算法才发现：同一份数据，总体值从 −0.065 到 −0.272 天/年，差出一倍多。最接近刊出值的是「每个研究等权」，记录数中位数只有 6 条，最多的研究却有 264 条，混合模型会把研究内重复压掉，权重自然往「每个研究算一个点」那边滑。
+      </p>
+      <p>
+        「权重怎么给」不是技术细节，它决定结论长什么样。
+      </p>
+
+      <h2 id="limit" data-n="05">局限：噪声从哪来</h2>
+      <div class="caveat">
+        <span class="lb">为什么不能说成论文的错</span>
+        <ul>
+          <li>时区差八小时，日期整体会偏一天。这批数据的效应量只有零点零几天/年。</li>
+          <li>「迁徙日」的阈值换个定法，到达日期就挪一两天。</li>
+          <li>论文那几千条记录来自上百项研究，每项对到达日期的定义都不一样，误差累积到几天。</li>
+          <li>它报的效应量五十年才四五天。在几天的噪声里找几天的差别，这批数据大概只能做到这一步。</li>
+        </ul>
+      </div>
+
+      <h2 id="next" data-n="06">读完之后</h2>
+      <p>
+        这次复现改了我用自己数据的方式：不比谁的天数多，比同一套口径下方向对不对。
+        下一步是把系统发育树补上、把包装好，让第三个部件跑起来。在这之前，这篇只能算近似。
+      </p>
+      <p>
+        引用的时候写方向，别写绝对值。「春迁比秋迁提前得快」敢写；「全球平均每年提前 0.304 天」只能写「据原文」。
+      </p>
+
+      <div class="pager">
+        <a href="white-stork.html"><span class="d">← 上一篇</span><span class="t">四只东方白鹳的迁徙轨迹与越冬保护</span></a>
+        <a href="../index.html#research"><span class="d">返回</span><span class="t">两个方向</span></a>
+      </div>
+    </div>
+
+    <aside class="rail reveal">
+      <div class="box">
+        <span class="lb">本页目录</span>
+        <ol>
+          <li><a href="#problem">01 问题</a></li>
+          <li><a href="#result">02 结论</a></li>
+          <li><a href="#method">03 做法</a></li>
+          <li><a href="#record">04 记录</a></li>
+          <li><a href="#limit">05 局限</a></li>
+          <li><a href="#next">06 读完之后</a></li>
+        </ol>
+      </div>
+      <div class="box">
+        <span class="lb">关键词</span>
+        <div class="tags"><span>文献精读</span><span>近似复现</span><span>MCMCglmm</span><span>迁徙物候</span></div>
+      </div>
+      <div class="box">
+        <span class="lb">一句话</span>
+        <p class="note">复现没对上也是结果。前提是写清楚差在哪一步。</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="big">想聊聊，随时写信。</p>
+        <p>如果你在做相关方向，或者想纠正我某个判断，都欢迎。这个站会一直改。</p>
+      </div>
+      <div class="links">
+        <a href="mailto:18579756802@163.com">邮箱</a>
+        <a href="https://github.com/tingquanluo" target="_blank" rel="noopener">tingquanluo</a>
+        <a href="../cv.html">CV</a>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 QL.Tox · 内容为个人记录，转载请注明</span>
+      <span>Built with HTML / CSS / JS · 无框架、无追踪</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+</body>
+</html>
