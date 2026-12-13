@@ -13,13 +13,14 @@
 <meta property="og:image" content="assets/neuron.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="reading.css">
+
 <link rel="stylesheet" href="motion.css">
 <script defer src="motion.js"></script>
+<link rel="stylesheet" href="notes.css">
 <script defer src="app.js"></script>
+<script defer src="notes.js"></script>
 </head>
-<body class="reader neuron">
+<body class="reader journal">
 <a class="skip-link" href="#main">跳到内容</a>
 
 <header>
@@ -28,7 +29,8 @@
     <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
     <nav id="site-nav">
       <a href="index.html">首页</a>
-      <a class="on" href="index.html#log">成长记录</a>
+      <a href="index.html#log">成长记录</a>
+      <a class="on" href="notes.html" aria-current="page">阅读笔记</a>
       <a href="index.html#atlas">生命图鉴</a>
     </nav>
     <button id="motion" title="暂停动效" aria-label="暂停动效"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
@@ -36,55 +38,70 @@
 </header>
 
 <main id="main">
-  <div class="cover">
-    <div class="photograph" aria-hidden="true"><img src="assets/neuron.webp" alt=""><div class="dust"></div></div>
-    <div class="wrap art">
-    <div class="kicker"><span>FIELD NOTES &nbsp; / &nbsp; 笔记 · 文献与复现</span></div>
-    <h1>写给半年后的自己</h1>
-    <p class="page-lede">再翻开这几页时，我想知道当初为什么这样算，在哪里卡住，又是怎么发现自己读错了。</p>
+  <aside class="library" aria-label="选择笔记">
+    <div class="foreword">
+      <div class="overline">FIELD NOTES</div>
+      <h1>阅读笔记</h1>
+      <p>写给半年后的自己</p>
     </div>
-  </div>
-
-  <div class="wrap notebook">
-    <div class="read">
-
-      <article class="entry" id="note-1">
-        <div class="entry-head">
-          <span class="idx">笔记 01 · 复现</span>
-          <h3><a href="research/nee.html">读懂一张图，能把它重画出来吗？</a></h3>
-          <span class="field">已整理为长文</span>
+    <ol class="shelf">
+      <li><a href="#note-1"><img src="assets/flock.webp" alt=""><span><small>01　论文复现</small><strong>重画一张图</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="#note-2"><img src="assets/stork.webp" alt=""><span><small>02　迁徙生态</small><strong>数据的尺度</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="#note-3"><img src="assets/neuron.webp" alt=""><span><small>03　阅读复盘</small><strong>三处误读</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+    </ol>
+    <div class="browse">
+      <button aria-label="上一篇笔记" title="上一篇（←）" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <span id="position" aria-live="polite"></span>
+      <button aria-label="下一篇笔记" title="下一篇（→）" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </aside>
+  <div class="stage">
+    <div class="utilities">
+      <button id="copy" aria-label="复制本篇链接" title="复制本篇链接"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
+      <button id="focus-mode" aria-label="专注阅读" aria-pressed="false" title="专注阅读"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </div>
+    <span class="toast" role="status"></span>
+    <div class="sheets">
+      <article class="sheet" id="note-1" aria-labelledby="title-1">
+        <div class="artwork">
+          <img src="assets/flock.webp" alt="">
+          <div class="overline">NOTE 01 <i></i> 论文复现</div>
+          <h2 id="title-1" tabindex="-1">读懂一张图，<br>能把它重画出来吗？</h2>
+          <time datetime="2026-11">2026 年 11 月</time>
         </div>
-        <div class="block">
-          <span class="block-label">问题</span>
+        <div class="paper">
+          <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2.24C12 12.5 12 13 12 14m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg>问题</h3>
           <p class="q">论文用复杂模型估计了迁徙日期的变化。只用作者公开的数据，我能算出接近原文的三个数吗？</p>
         </div>
-        <div class="block">
-          <span class="block-label">结论</span>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-6"/></svg>结论</h3>
           <p>我也算出了春迁比秋迁提前得更快，两个阶段之间的差距与原文接近。但从总体看，我算出的提前幅度小了约四成，区间宽度也只有原来的四分之一。换用五种方法分别计算，总体估计值从 −0.065 到 −0.272 天/年不等。</p>
         </div>
-        <p class="meta-line">2026 年 11 月　·　<a href="research/nee.html" style="color:var(--green)">查看计算过程和对照图 →</a></p>
-      </article>
-
-      <article class="entry" id="note-2">
-        <div class="entry-head">
-          <span class="idx">笔记 02 · 读文献</span>
-          <h3>四只白鹳，能验证几十年的趋势吗？</h3>
-          <span class="field">生态学文献</span>
+          <a class="related" href="research/nee.html">查看计算过程和对照图<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-
-        <div class="block">
-          <span class="block-label">问题</span>
+      </article>
+      <article class="sheet" id="note-2" aria-labelledby="title-2">
+        <div class="artwork">
+          <img src="assets/stork.webp" alt="">
+          <div class="overline">NOTE 02 <i></i> 迁徙生态</div>
+          <h2 id="title-2" tabindex="-1">四只白鹳，能验证<br>几十年的趋势吗？</h2>
+          <time datetime="2026-11">2026 年 11 月</time>
+        </div>
+        <div class="paper">
+          <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2.24C12 12.5 12 13 12 14m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg>问题</h3>
           <p class="q">论文汇总了数百个物种、数十年的迁徙记录。我手里只有四只白鹳各一年的轨迹。这两组数据能互相印证吗？</p>
         </div>
 
-        <div class="block">
-          <span class="block-label">结论</span>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-6"/></svg>结论</h3>
           <p>每只白鹳只有一个年度的记录，算不出它的迁徙日期逐年提前了多少。单凭这四条轨迹，我无法判断论文里的长期趋势是否也适用于它们。</p>
           <p>但读到这里，我开始好奇，如果把春迁和秋迁分开看，东亚的大型水鸟也会呈现论文描述的变化吗？</p>
         </div>
 
-        <div class="block">
-          <span class="block-label">做法</span>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10m4 0h2M4 12h2m4 0h10M4 18h10m4 0h2M14 4v4m-4 2v4m4 2v4"/></svg>做法</h3>
           <p>我把论文和自己的分析摆在一起，从三个角度逐项比较。</p>
           <ul class="note-list">
             <li><b>共同点</b>　论文把繁殖前后的迁徙分开分析。我也按白鹳离开家域、抵达下一处并停留的时间划分季节。我用三状态隐马尔可夫模型（HMM）从轨迹中识别活动状态，论文则用模型分析哪些因素能解释物种间的差异。</li>
@@ -93,59 +110,53 @@
           </ul>
         </div>
 
-        <div class="block">
-          <span class="block-label">记录</span>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M10 11l8-8a2.12 2.12 0 0 1 3 3l-8 8-4 1Z"/></svg>记录</h3>
           <p>我在整理轨迹时遇到过两件小事，都足以让同一只鸟的到达日期发生变化。</p>
           <p>一件是时区。北京时间和 UTC 相差八小时，午夜前后的记录可能会被分到不同的日期。另一件是判定标准。稍微调整「迁徙日」的阈值，到达日期就可能前后挪动一两天。</p>
           <p>论文里的几千条记录来自上百项研究。如果各项研究对「到达」的定义不同，几天的偏差就可能影响对长期趋势的判断。现在我再记下一只鸟的到达日期，也会写清楚自己是怎么判定的。</p>
         </div>
-        <p class="meta-line">2026 年 11 月</p>
-      </article>
-
-      <article class="entry" id="note-3">
-        <div class="entry-head">
-          <span class="idx">笔记 03 · 复盘</span>
-          <h3>我把三处误读都留了下来</h3>
-          <span class="field">复盘</span>
+          <a class="related" href="research/white-stork.html">查看四只白鹳的迁徙轨迹<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-
-        <div class="block">
-          <span class="block-label">问题</span>
+      </article>
+      <article class="sheet" id="note-3" aria-labelledby="title-3">
+        <div class="artwork">
+          <img src="assets/neuron.webp" alt="">
+          <div class="overline">NOTE 03 <i></i> 阅读复盘</div>
+          <h2 id="title-3" tabindex="-1">我把三处误读<br>都留了下来</h2>
+          <time datetime="2026-11">2026 年 11 月</time>
+        </div>
+        <div class="paper">
+          <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 5 2.24C12 12.5 12 13 12 14m0 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg>问题</h3>
           <p class="q">第一次读中文译文时，我在三处画了问号。回到英文原文，这些疑问还成立吗？</p>
         </div>
 
-        <div class="block">
-          <span class="block-label">结论</span>
-          <p>第一处，译文漏了一个负号，我以为论文前后矛盾。第二处，我低估了效应量。第三处，我把一段方法说明读成了作者对因果关系的判断。</p>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-6"/></svg>结论</h3>
+          <p>第一处，译文漏了一个负号，我以为论文前后矛盾。</p><p>第二处，我低估了效应量。</p><p>第三处，我把一段方法说明读成了作者对因果关系的判断。</p>
           <p>拿到原文后，我才分清哪些信息在翻译时丢了，哪些是我自己多想了一步。</p>
         </div>
 
-        <div class="block">
-          <span class="block-label">做法</span>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10m4 0h2M4 12h2m4 0h10M4 18h10m4 0h2M14 4v4m-4 2v4m4 2v4"/></svg>做法</h3>
           <p>我把读译文时写下的判断和核对原文后的修正放在一起。这样再读时，还能看出自己当初是在哪一步走偏的。</p>
         </div>
 
-        <div class="block">
-          <span class="block-label">记录</span>
+        <div class="passage">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M10 11l8-8a2.12 2.12 0 0 1 3 3l-8 8-4 1Z"/></svg>记录</h3>
           <p>下次看到两个相互矛盾的数字，我会先回到原文，核对符号、单位和上下文。</p>
           <p>还有两点值得记住。论文的理论模型假定迁徙时长不变，所以早出发十天就会早到十天。文中没有用数据检验这一假设。至于我写下的「体型冲突」，那是我自己的推测，原文没有提到。</p>
         </div>
-        <p class="meta-line">2026 年 11 月</p>
+          <a class="related" href="research/nee.html">回到论文复现笔记<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
       </article>
-
-      <div class="pager">
-        <a href="index.html#log"><span class="d">← 返回</span><span class="t">成长记录</span></a>
-        <a href="research/white-stork.html"><span class="d">下一篇 →</span><span class="t">四只东方白鹳在保护区里待了多久？</span></a>
-      </div>
     </div>
-    <aside class="rail"><div class="box"><span class="lb">笔记索引</span>
-      <ol><li><a href="#note-1">01　重画一张图</a></li><li><a href="#note-2">02　数据的尺度</a></li><li><a href="#note-3">03　三处误读</a></li></ol>
-    </div></aside>
+    <div class="turn">
+      <button data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> 上一篇</button>
+      <button data-step="1">下一篇 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
   </div>
 </main>
-
-<footer><div class="wrap"><a href="index.html#log">← 返回成长记录</a></div></footer>
-
-
-</body>
-</html>
+<footer><a href="index.html#log">← 返回成长记录</a><span>© 2026 QL.Tox</span></footer>
+</body></html>

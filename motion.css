@@ -1,6 +1,21 @@
 @view-transition{navigation:auto}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
-::view-transition-new(root){animation:arrive .42s ease-out}
+@keyframes page-in{from{opacity:0;transform:translateY(32px) scale(.985);filter:blur(4px)}}
+@keyframes page-out{to{opacity:0;transform:translateY(-18px) scale(.97)}}
+@keyframes settle{from{opacity:0}}
+@keyframes dissolve{to{opacity:0}}
+::view-transition-new(root){animation:page-in .5s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(root){animation:page-out .35s ease both}
+::view-transition-group(masthead){animation-duration:.45s;z-index:3}
+::view-transition-group(story){animation-duration:.63s;animation-timing-function:cubic-bezier(.2,.78,.21,1);z-index:2}
+::view-transition-image-pair(story){overflow:hidden;border-radius:20px;isolation:isolate}
+::view-transition-old(story),::view-transition-new(story){height:100%;width:100%;object-fit:cover;object-position:top;mix-blend-mode:normal}
+::view-transition-old(story){animation:dissolve .4s ease both}
+::view-transition-new(story){animation:settle .44s .07s ease both}
+:root:not(.paused) body:not(.missing) header{view-transition-name:masthead}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important}
+}
 @keyframes focus-in{from{opacity:0;transform:translateY(.32em) rotate(5deg);filter:blur(8px)}}
 @keyframes float{from{opacity:0;transform:translate(0,40px)}45%{opacity:.85}to{opacity:0;transform:translate(40px,-55px)}}
 @keyframes breathe{to{scale:1.06}}
@@ -16,7 +31,7 @@
  .reader.scrolled header,.reader header.open{background:#040810ee;backdrop-filter:blur(16px)}
  .reader header::after{position:absolute;content:"";inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(var(--progress,0));transform-origin:left;box-shadow:0 0 12px var(--accent)}
  .reader .bar{position:relative;justify-content:space-between}
- .reader nav{position:absolute;left:50%;transform:translateX(-50%);margin:0;gap:44px}
+ .reader nav{position:absolute;left:50%;transform:translateX(-50%);margin:0;gap:clamp(23px,3.2vw,44px);white-space:nowrap}
  .reader nav a{font-size:15px;letter-spacing:1px}
  .reader nav a.on:after{background:var(--accent)}
  .reader .brand,.missing .brand{display:flex;align-items:center;font:bold 22px Arial,sans-serif;letter-spacing:-1px;gap:8px}

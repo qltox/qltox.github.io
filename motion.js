@@ -30,6 +30,40 @@
   system.onchange = restore;
   addEventListener('pageshow',e=>{if (e.persisted) restore()});
 
+  // Match a growth card to its article cover, in both navigation directions.
+  const page=url=>new URL(url).pathname.replace(/index\.html$/,'');
+  function matchStory(transition,other) {
+    if(!transition)return;
+    if(off()){transition.skipTransition();return}
+    if(!other)return;
+    const here=page(location.href);
+    const there=page(other);
+    const cards=[...document.querySelectorAll('.stack article a')];
+    const card=cards.find(a=>page(a.href)===there);
+    const home=page(document.querySelector('.brand').href);
+    const shared=card?.closest('article') ||
+      (there===home && here!==there ? document.querySelector('.cover,.sheet:not([hidden]) .artwork') : null);
+    if(!shared)return;
+    const bounds=shared.getBoundingClientRect();
+    if(bounds.top>=innerHeight || bounds.bottom<=0)return;
+    shared.style.viewTransitionName='story';
+    transition.finished.finally(()=>shared.style.removeProperty('view-transition-name'));
+  }
+  addEventListener('pageswap',e=>matchStory(e.viewTransition,e.activation?.entry?.url));
+  addEventListener('pagereveal',e=>matchStory(e.viewTransition,window.navigation?.activation?.from?.url));
+  const warmed=new Set();
+  function prefetch(e){
+    if(navigator.connection?.saveData || location.protocol==='file:')return;
+    const a=e.target.closest('a[href]');
+    if(!a||a.origin!==location.origin||page(a.href)===page(location.href)||warmed.has(a.pathname))return;
+    const pre=document.createElement('link');
+    pre.rel='prefetch';pre.href=a.pathname;pre.as='document';
+    document.head.append(pre);
+    warmed.add(a.pathname);
+  }
+  document.addEventListener('pointerover',prefetch);
+  document.addEventListener('focusin',prefetch);
+
   const dust = document.querySelector('.dust');
   if (dust) {
     for (let i=0;i<66;i++) {

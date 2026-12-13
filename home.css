@@ -82,6 +82,7 @@ h3{font-size:clamp(25px,2.45vw,40px);margin:26px 0 18px}
 .wrap p{color:#bdc9db;line-height:2}
 article p{max-width:48%}
 article a{gap:12px;margin-top:36px;width:fit-content}
+article a::after{content:"";position:absolute;inset:0;border-radius:inherit}
 article a:hover{gap:22px}
 .visual{position:absolute;right:2%;top:0;height:100%;width:45%;z-index:-1}
 .visual svg{width:100%;height:100%;stroke-width:1;filter:drop-shadow(0 0 5px rgba(var(--tone),.5))}
@@ -131,10 +132,14 @@ footer{border-top:1px solid #ffffff20;padding:32px 0 44px;justify-content:space-
 }
 @media(max-width:550px){
  .brand{font-size:0}
- nav{gap:4vw;left:45%}
+ nav{gap:3vw;left:45%}
  nav a{font-size:13px;letter-spacing:0}
  #motion{width:30px;height:30px}
  .tools{gap:10px}
+}
+@media(max-width:420px){
+ nav{left:45%;gap:2.5vw}
+ nav a{font-size:12px}
 }
 @media(max-width:360px){
  #audio{display:none}

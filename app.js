@@ -104,7 +104,7 @@
     const progress=scrollY/Math.max(1,root.scrollHeight-innerHeight);
     document.body.classList.toggle('scrolled',scrollY>35);
     root.style.setProperty('--progress',Math.min(1,progress));
-    cover.style.setProperty('--offset',Math.min(72,scrollY*.17)+'px');
+    cover?.style.setProperty('--offset',Math.min(72,scrollY*.17)+'px');
     let active=0;
     sections.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.36 || progress>.995)active=i});
     links.forEach((link,i)=>{

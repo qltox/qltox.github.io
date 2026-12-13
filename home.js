@@ -128,7 +128,7 @@ addEventListener('motionchange',()=>{
 });
 resize(); assemble();
 document.addEventListener('visibilitychange',syncFrame);
-const nav=all('nav a'), cards=all('article');
+const nav=all('nav a[href^="#"]'), cards=all('article');
 function scrollPage() {
   $('header').classList.toggle('solid',scrollY>40);
   const line=innerHeight*.46;
