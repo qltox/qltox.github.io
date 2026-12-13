@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QL.Tox · 生命科学与成长记录</title>
-<meta name="description" content="在 QL.Tox 的个人空间，读迁徙生态笔记，看动态生命图鉴，记录成长。">
+<meta name="description" content="这里是 QL.Tox 的生命科学笔记。我跟着白鹳的轨迹读地图，也记下重画论文图表时遇到的问题。">
 <meta name="theme-color" content="#02050b">
 <meta property="og:image" content="https://qltox.github.io/assets/dna.webp">
 <link rel="icon" href="assets/favicon.svg">
@@ -48,7 +48,7 @@
     <div class="intro">
       <div class="eyebrow">LIFE SCIENCE <em>/</em> PERSONAL LOG</div>
       <h1 aria-label="QL.Tox"><button id="replay" title="重播粒子开场" aria-label="QL.Tox，重播粒子开场"><span>Q</span><span>L</span><span>.</span><span>T</span><span>o</span><span>x</span></button></h1>
-      <p>探索生命科学，记录每一次成长。</p>
+      <p>观察生命，也记录自己的成长。</p>
       <div class="actions">
         <a class="pill primary" href="#log">成长记录 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         <a class="pill" href="#atlas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg> 生命图鉴</a>
@@ -71,22 +71,22 @@
       <article>
         <div class="visual" aria-hidden="true"><svg viewBox="0 0 400 240"><g class="tracks"></g><path d="M70 185Q95 160 111 176Q116 151 146 141M244 56Q258 49 267 62Q277 47 297 52" stroke-width="3"/></svg></div>
         <small>01 &nbsp; / &nbsp; 迁徙生态</small>
-        <h3>跟着四只白鹳过冬</h3>
-        <p>地图上，保护区盖住了三分之一的家域。可这只鸟真正在里面待了多久？把定位点按时间串起来，答案只有约六分之一。</p>
-        <a href="research/white-stork.html">看迁徙轨迹 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <h3>白鹳在保护区里待了多久？</h3>
+        <p>19 号白鹳的越冬家域有三分之一落在保护区内。把定位点按时间串起来，我才发现，它在区内度过的时间只有约六分之一。</p>
+        <a href="research/white-stork.html">查看迁徙轨迹 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </article>
       <article>
         <div class="visual" aria-hidden="true"><svg viewBox="0 0 400 240"><g class="waves"></g></svg></div>
-        <small>02 &nbsp; / &nbsp; 数据复现</small>
-        <h3>重画一张图，差了四成</h3>
-        <p>我用公开数据重算了论文里的三个数。有一个怎么都对不上，换了五种加权方式，才发现同一批数据能给出多么不同的答案。</p>
-        <a href="research/nee.html">读复现过程 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <small>02 &nbsp; / &nbsp; 论文复现</small>
+        <h3>重画一张图，为什么差了四成？</h3>
+        <p>同一份数据，每条记录算一票，还是每项研究算一票？为弄清这四成的差距从哪来，我试了五种算法。</p>
+        <a href="research/nee.html">阅读复现笔记 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </article>
       <article>
         <div class="visual" aria-hidden="true"><svg viewBox="0 0 400 240"><g class="helix"></g></svg></div>
         <small>03 &nbsp; / &nbsp; 阅读笔记</small>
-        <h3>这次，错在我读得太快</h3>
-        <p>我在译文里挑出了几处疑点，找来原文逐条核对，又把自己的误判一条条记了下来。</p>
+        <h3>译文里少了一个负号</h3>
+        <p>我以为论文前后矛盾，翻到英文原文，才发现译文漏了一个负号。那次阅读里，我一共误读了三处。</p>
         <a href="notes.html#note-3">翻开笔记 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </article>
     </div>
@@ -99,13 +99,13 @@
         <button aria-pressed="true">双螺旋</button><button aria-pressed="false">水母</button><button aria-pressed="false">神经元</button>
       </div>
       <div class="details" aria-live="polite">
-        <h3>旋转的阶梯</h3>
-        <p>沿着两条交错的链往上看，每一级横档都是一对碱基。转动模型，看看平面上的梯子怎样绕成双螺旋。</p>
+        <h3>沿着双螺旋往上看</h3>
+        <p>试着转动模型，找一找两条链之间的「横档」。每一档都代表一对碱基，沿着螺旋一级级向上排列。</p>
       </div>
     </div>
     <div class="lens">
       <canvas id="model" tabindex="0" role="slider" aria-label="旋转艺术模型" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
-      <span>左右拖动旋转 · 艺术示意</span>
+      <span>左右拖动，旋转模型 · 艺术示意</span>
     </div>
   </section>
 </main>

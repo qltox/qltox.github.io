@@ -6,8 +6,8 @@
   const details = document.querySelector('.details');
   const labels = [
     [details.querySelector('h3').textContent,details.querySelector('p').textContent,'#60ccff'],
-    ['会呼吸的伞','水母收缩伞部，把水向后推，身体随之前进。看伞缘一张一合，再看那些落后半拍的触手。','#4fe6cf'],
-    ['一棵微小的树','从细胞体向外延伸的树突，像树枝一样分叉。换个角度，原本重叠的枝丫会在空间里分开。','#c49afa']
+    ['水母怎样向前游？','伞部一收缩，水就被推向后方，水母也随之前进。留意伞缘和触手，看看谁的动作慢了半拍。','#4fe6cf'],
+    ['神经元的枝丫','从中央的细胞体往外看，树突像枝条一样层层分叉。轻轻转动模型，原本重叠的枝丫就分开了。','#c49afa']
   ];
   const {sin,cos,PI}=Math;
   const tau=2*PI;

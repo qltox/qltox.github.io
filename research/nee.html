@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一篇 NEE 论文的复现式精读 · QL.Tox</title>
-<meta name="description" content="把一篇 NEE 论文 Figure 1b 的三个估计值用公开数据重算一遍：差四成，差在哪，为什么只能叫近似复现。">
+<title>重画论文里的图，为什么差了四成？ · QL.Tox</title>
+<meta name="description" content="我用公开数据重画了一篇迁徙生态学论文的图 1b。从模型假设到权重选择，逐步追查重算结果与原文的差距。">
 <meta name="theme-color" content="#060b14">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="QL.Tox">
-<meta property="og:title" content="一篇 NEE 论文的复现式精读 · QL.Tox">
-<meta property="og:description" content="把一篇 NEE 论文 Figure 1b 的三个估计值用公开数据重算一遍：差四成，差在哪，为什么只能叫近似复现。">
+<meta property="og:title" content="重画论文里的图，为什么差了四成？ · QL.Tox">
+<meta property="og:description" content="我用公开数据重画了一篇迁徙生态学论文的图 1b。从模型假设到权重选择，逐步追查重算结果与原文的差距。">
 <meta property="og:image" content="../assets/flock.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -40,16 +40,15 @@
     <div class="photograph" aria-hidden="true"><img src="../assets/flock.webp" alt=""><div class="dust"></div></div>
     <div class="wrap art">
     <div class="kicker"><span>DATA STUDY &nbsp; / &nbsp; 研究 02 · 生态学文献</span></div>
-    <h1>一篇 NEE 论文的<br>复现式精读</h1>
+    <h1>重画论文里的图，<br>为什么差了四成？</h1>
     <p class="lede">
-      论文 Figure 1b 给了三个数，都是「每年提前多少天」。我想知道：<b>用公开数据，我能不能算出一样的数</b>。
-      算不出来，是数据的问题，还是我没读懂。
+      <b>候鸟的迁徙日期每年提前了多少天？</b>一篇论文把答案画在了图 1b 里。我用作者公开的数据，试着把图里的三个数重新算一遍。
     </p>
     <div class="meta">
-      <div><span class="k">对象</span><span class="v">一篇 NEE 论文 · Figure 1b</span></div>
+      <div><span class="k">对象</span><span class="v">NEE 论文 · 图 1b</span></div>
       <div><span class="k">数据</span><span class="v">论文公开数据</span></div>
-      <div><span class="k">方法</span><span class="v">近似复现 · MCMCglmm 三部件</span></div>
-      <div><span class="k">状态</span><span class="v">一个数对齐，其余还在查</span></div>
+      <div><span class="k">方法</span><span class="v">对照原模型逐项重算</span></div>
+      <div><span class="k">状态</span><span class="v">已完成近似复现</span></div>
     </div>
     </div>
   </div>
@@ -58,87 +57,87 @@
     <div class="prose">
 
       <h2 id="problem" data-n="01">问题</h2>
-      <p class="q">读懂的标准，是要能把图重画出来吗？</p>
+      <p class="q">图上的三个点，是怎么从几千条记录里算出来的？</p>
       <p>
-        我读文献有个毛病：看懂了就往下翻。这次换了个读法，把图自己重画一遍。
+        以前读论文，看到图上的点往哪边偏，我就接着往下翻了。这次，我想从原始记录出发，自己把点画回去。
       </p>
       <p>
-        这类文章整合几百个物种、几十年的记录，最后就落在几个效应量上。看图容易，重算的时候才知道哪一步经不起推敲。
+        几百个物种、几十年的迁徙记录，最后浓缩成了三个估计值。等到自己动手，我才发现，光是决定每条记录该占多大分量，就有好几种做法。
       </p>
 
       <h2 id="result" data-n="02">结论</h2>
       <div class="finding">
         <span class="lb">结果</span>
-        <p>三个数里，我重算的那个比刊出值差大约 <b>四成</b>。另外两个落在同一个量级。</p>
-        <p>所以这条结论我写成「<em>近似复现，差四成</em>」，不写「论文算错了」。差得最多的那条，也可能是我漏了某个结构。</p>
+        <p>论文给出的总体估计值约为 −0.30 天/年，我重算的结果约为 −0.18 天/年。两者都指向迁徙提前，但我算出的<b>提前幅度小了约四成</b>。</p>
+        <p>分开看繁殖前后两个阶段，变化方向和排序也与原文一致。由于我的模型没有纳入物种间的亲缘关系，这次只能算是<em>近似复现</em>。这四成的差距还不足以说明原论文算错了。</p>
       </div>
 
       <div class="stats">
-        <div><span class="n">≈40%</span><span class="l">与刊出值的差距</span></div>
-        <div><span class="n">3</span><span class="l">论文给的估计值</span></div>
-        <div><span class="n">1</span><span class="l">个部件没做</span></div>
-        <div><span class="n">0.0x</span><span class="l">天/年的效应量级</span></div>
+        <div><span class="n">≈40%</span><span class="l">总体估计值的相对差距</span></div>
+        <div><span class="n">3</span><span class="l">项迁徙时间估计值</span></div>
+        <div><span class="n">1</span><span class="l">项未纳入的模型设置</span></div>
+        <div><span class="n">5</span><span class="l">种加权与汇总方法</span></div>
       </div>
 
       <h2 id="method" data-n="03">做法</h2>
       <p>
-        论文用的是 MCMCglmm。我把它拆成三块，能对上的对上，对不上的写在下面。
+        原论文使用 MCMCglmm 模型。我把其中三项关键设置列了出来，逐一对照自己能做到哪一步。
       </p>
       <ul class="defs">
-        <li><span class="k">部件一 · 抽样方差</span><span class="v">论文给每个估计值配了 <b>mev</b>，就是它自己的抽样方差；我用 <b>SE 当权重</b>顶这一项。</span></li>
-        <li><span class="k">部件二 · 研究间差异</span><span class="v">论文设了<b>研究随机截距</b>；我用研究编号当随机项。</span></li>
-        <li><span class="k">部件三 · 系统发育</span><span class="v">论文按<b>物种系统发育树</b>设相关结构。本机装不了包，树也没拿到，<b>这一项没做</b>。缺系统发育协方差，这一点必须写明。</span></li>
-        <li><span class="k">数据</span><span class="v">只用论文公开的那份，没补点，没外推。</span></li>
-        <li><span class="k">判定</span><span class="v">重算和刊出落在同一量级算「对齐」，差几倍算「没对齐」，并写下可能的原因。</span></li>
-        <li><span class="k">另算</span><span class="v">五种不依赖模型的基准：每条记录等权、记录级随机效应 meta、研究级 meta、1/se² 加权、每个研究等权。看总体值稳不稳。</span></li>
+        <li><span class="k">抽样方差</span><span class="v">原文用参数 <b>mev</b> 指定每个估计值的抽样方差。我在重算时根据<b>标准误（SE）</b>设置权重。</span></li>
+        <li><span class="k">研究间差异</span><span class="v">原文为每项研究设置<b>随机截距</b>。我也按研究编号设置随机效应，区分不同研究中的记录。</span></li>
+        <li><span class="k">物种亲缘关系</span><span class="v">原文用物种系统发育树描述物种之间的相关性。我没能取得这棵树，相关软件包也没装好，因此<b>没有纳入系统发育协方差</b>。</span></li>
+        <li><span class="k">数据范围</span><span class="v">只使用论文公开的数据，不补点，也不外推。</span></li>
+        <li><span class="k">比较方法</span><span class="v">先比较变化方向和两个阶段的排序，再看估计值是否在同一数量级。对差距较大的结果，单独记录可能的原因。</span></li>
+        <li><span class="k">权重与汇总</span><span class="v">为了看总体估计值有多稳定，我又试了五种方法。除了让每条记录等权、让每项研究等权和按 1/SE² 加权，还分别做了记录层面的随机效应荟萃分析和研究层面的荟萃分析。</span></li>
       </ul>
 
       <figure>
         <img src="../assets/repro.jpg" width="1400" height="661" loading="lazy" alt="论文刊出值与近似重算值的对照">
         <figcaption>
-          <b>图 1</b>　刊出值和我的重算值。横轴是每年迁徙时间的改变（天，负值表示提前）；灰点是刊出值，蓝点是重算值，横线是 95% 置信区间，虚线是 0。缺了系统发育协方差之后，繁殖后那一条差得最多。数据：论文补充材料，重算用本机脚本。
+          <b>图 1</b>　灰点是论文刊出值，蓝点是我的重算值。横轴表示迁徙日期每年的变化，负值表示提前，竖虚线标出零点。灰色横线表示原文的 95% 可信区间，蓝色横线表示重算的 95% 置信区间。重算数据来自论文补充材料。
         </figcaption>
       </figure>
 
       <h2 id="record" data-n="04">记录</h2>
-      <p>有三处跟我的数据接得上：</p>
+      <p>重画这张图时，我一直在想，手里那四只白鹳的轨迹能帮我回答什么？</p>
       <ul class="defs">
-        <li><span class="k">季节拆开</span><span class="v">论文把一年拆成繁殖前、繁殖后分开算；我的季节边界本来就是按「离开家域、到地方住下」划的。</span></li>
-        <li><span class="k">提取隐状态</span><span class="v">论文把物种间的差别分成能解释的和剩下的；我用 3 态 HMM 把点序列分段。都是先扣掉结构，再看剩什么。</span></li>
-        <li><span class="k">一个没被检验的方向</span><span class="v">论文的预测，在东亚大型水鸟身上还没人验过。我手上这四只鸟，能补其中一小块。</span></li>
+        <li><span class="k">分季节看</span><span class="v">论文把繁殖前后的迁徙分开分析。我也可以根据白鹳何时离开家域、何时抵达下一处并停留，分别研究春迁和秋迁。</span></li>
+        <li><span class="k">从记录到推断</span><span class="v">论文用模型分析哪些因素能解释物种间的差异。我用三状态隐马尔可夫模型（HMM），从一连串定位点中推断白鹳的活动状态。</span></li>
+        <li><span class="k">留下一个问题</span><span class="v">东亚的大型水鸟也会出现类似的季节差异吗？这四只白鹳的记录可以帮我先理清每个迁徙阶段是怎么划分的。</span></li>
       </ul>
       <p>
-        也有三处接不上：因变量不一样（种群趋势 vs 在保护区里待几天）；论文只有日期没有坐标，我有坐标但只有四只；两边对「到达日期」的定义也不同。
+        两组数据的尺度相差很大。论文关注迁徙日期的长期变化，我关注个体在保护区内停留的时长。论文数据里有日期却没有坐标，我有坐标却只有四只鸟各一年的轨迹，连「到达」的判定标准也不尽相同。
       </p>
       <p>
-        最开始以为是缺了系统发育那一条才对不上。后来另算五种不依赖模型的算法才发现：同一份数据，总体值从 −0.065 到 −0.272 天/年，最大绝对值约为最小值的四倍。最接近刊出值的是「每个研究等权」，记录数中位数只有 6 条，最多的研究却有 264 条，混合模型会把研究内重复压掉，权重自然往「每个研究算一个点」那边滑。
+        起初，我以为差距主要来自缺失的系统发育信息。后来我用五种方法汇总同一份数据，总体估计值从 −0.065 到 −0.272 天/年不等，绝对值最大的一项约是最小一项的四倍。</p><p>最接近原文的是「每项研究等权」。每项研究的记录数中位数为 6 条，最多的一项却有 264 条。如果每条记录都算一票，这项研究对结果的影响就会大得多。
       </p>
       <p>
-        「权重怎么给」不是技术细节，它决定结论长什么样。
+        这让我多了一个读图的习惯。看到一个平均值，先问问它平均的是一条条记录，还是一项项研究。
       </p>
 
-      <h2 id="limit" data-n="05">局限：噪声从哪来</h2>
+      <h2 id="limit" data-n="05">局限</h2>
       <div class="caveat">
-        <span class="lb">为什么不能说成论文的错</span>
+        <span class="lb">哪些因素会影响判断？</span>
         <ul>
-          <li>时区差八小时，日期整体会偏一天。这批数据的效应量只有零点零几天/年。</li>
-          <li>「迁徙日」的阈值换个定法，到达日期就挪一两天。</li>
-          <li>论文那几千条记录来自上百项研究，每项对到达日期的定义都不一样，误差累积到几天。</li>
-          <li>它报的效应量五十年才四五天。在几天的噪声里找几天的差别，这批数据大概只能做到这一步。</li>
+          <li>北京时间和 UTC 相差八小时，午夜前后的同一条记录，换个时区可能就跨了一天。</li>
+          <li>调整「迁徙日」的判定阈值，到达日期就可能前后移动一两天。</li>
+          <li>论文汇总了上百项研究的数千条记录。各项研究对「到达」的定义不尽相同，这也会引入误差。</li>
+          <li>我同时改变了模型结构和加权方式，现有的对照还不足以把四成的差距归因于其中某一项。</li>
         </ul>
       </div>
 
       <h2 id="next" data-n="06">读完之后</h2>
       <p>
-        这次复现改了我用自己数据的方式：不比谁的天数多，比同一套口径下方向对不对。
-        下一步是把系统发育树补上、把包装好，让第三个部件跑起来。在这之前，这篇只能算近似。
+        再看自己的数据时，我会先统一日期和季节的判定标准，再比较不同个体的变化方向。
+        下一步，我想找到原文使用的系统发育树，装好相应的软件包，再看补上这一项后，三个估计值各自会变多少。
       </p>
       <p>
-        引用的时候写方向，别写绝对值。「春迁比秋迁提前得快」敢写；「全球平均每年提前 0.304 天」只能写「据原文」。
+        我也会把引用和重算分开写。两组结果都显示春迁日期比秋迁日期提前得更快。至于「全球平均每年提前 0.304 天」，这个数字来自原论文。
       </p>
 
       <div class="pager">
-        <a href="white-stork.html"><span class="d">← 上一篇</span><span class="t">四只东方白鹳的迁徙轨迹与越冬保护</span></a>
+        <a href="white-stork.html"><span class="d">← 上一篇</span><span class="t">四只东方白鹳在保护区里待了多久？</span></a>
         <a href="../index.html#log"><span class="d">返回</span><span class="t">成长记录</span></a>
       </div>
     </div>
@@ -161,7 +160,7 @@
       </div>
       <div class="box">
         <span class="lb">一句话</span>
-        <p class="note">复现没对上也是结果。前提是写清楚差在哪一步。</p>
+        <p class="note">我最想弄清楚的是，每项研究在这个平均值里占了多大分量。</p>
       </div>
     </aside>
   </div>

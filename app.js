@@ -38,10 +38,10 @@
     const labels=stork?['停留时间','95% 家域','50% 核心区']:['刊出值','近似重算值'];
     const chart=document.createElement('section');
     chart.className='plot';
-    const title=stork?'有多少落在保护区内？':'迁徙时间每年提前多少？';
+    const title=stork?'四只白鹳的保护区覆盖情况':'迁徙日期每年提前多少天？';
     chart.innerHTML='<h3>'+title+'</h3><div class="choices" role="group" aria-label="切换对照指标"></div><div class="values" aria-live="polite"></div>';
     const note=document.createElement('small');
-    note.textContent=stork?'标尺范围为 0–35%。停留时间按时长计算，家域与核心区按面积计算。':'单位为天 / 年。负值表示提前，条长表示绝对值。读数取自下方图 1，保留两位小数，区间见原图。';
+    note.textContent=stork?'各项均以 0–35% 为刻度。停留时间看时长占比，家域和核心区看面积占比。':'负值表示提前，条形越长，每年提前的天数越多。数值根据图 1 估读，单位为天/年。区间详见原图。';
     chart.append(note);
     $('.stats').after(chart);
     const controls=chart.querySelector('.choices');
