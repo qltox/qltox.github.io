@@ -41,6 +41,16 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:0;left:calc(50% - 
 .eyebrow em{font-style:normal;opacity:.55}
 h1{font:700 clamp(105px,11.1vw,220px)/1.06 Arial,sans-serif;letter-spacing:-.075em;margin:.116em 0 .15em -.045em;width:max-content;user-select:none}
 h1 span{display:inline-block}
+#replay{display:block;font:inherit;letter-spacing:inherit;line-height:inherit}
+.paused #replay{cursor:default}
+#opening{display:none}
+.opening #opening{display:block;position:fixed;inset:0;z-index:30;isolation:isolate;cursor:pointer;touch-action:pan-y}
+.opening #opening:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#092441 0%,#030b19 39%,#010309 78%);opacity:var(--veil,1)}
+#opening canvas{position:absolute;inset:0;width:100%;height:100%}
+#opening span{position:absolute;bottom:6vh;left:0;right:0;text-align:center;color:#c5dbf0b5;font:12px "Microsoft YaHei",sans-serif;letter-spacing:.25em;opacity:var(--veil,1)}
+.opening h1{opacity:var(--ink-in,0)}
+.opening .intro .eyebrow,.opening .bottom{opacity:var(--ink-in,0)}
+.opening #opening span{opacity:var(--skip,1)}
 h1 span:nth-child(3){color:var(--accent);margin:0 .012em 0 .02em}
 h1 span:nth-child(4){margin-right:-.068em}
 .intro p{letter-spacing:.11em;font-size:clamp(18px,1.55vw,30px);color:#d3dfed;line-height:1.6}

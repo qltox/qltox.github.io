@@ -29,7 +29,7 @@ function tone(frequency) {
 // Split each glyph into strips and bring them back to the original baseline.
 const letters = all('h1 span');
 function assemble() {
-  if (paused || !$('h1').animate) return;
+  if (paused || root.classList.contains('opening') || !$('h1').animate) return;
   letters.forEach((letter, i) => {
     letter.getAnimations().forEach(a => a.cancel());
     letter.animate([
@@ -52,7 +52,6 @@ function assemble() {
   });
 }
 $('h1').onpointerenter = e => {if (e.pointerType==='mouse') assemble()};
-$('h1').onclick = assemble;
 const scenes = [['DNA 双螺旋','#5bcfff'],['水母','#42e7dd'],['神经元','#c6a1ff']];
 let current = 0;
 function changeScene(delta) {
