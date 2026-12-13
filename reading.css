@@ -1,0 +1,10 @@
+@media screen {
+  :root{color-scheme:dark;--paper:#060b14;--ink:#f2f6fb;--ink-2:#c2ccdc;--ink-3:#9baec6;--rule:#202f42;--rule-2:#36455d;--green:#67cdfc;--green-2:#0c2233;--card:#101e32;--card-2:#13253b;--stamp:#72d0ff;--serif:var(--sans);scroll-padding-top:85px}
+  header,header.open nav,.toggle,.menu{background:#060b14f5;color:var(--ink)}
+  .toggle button[aria-pressed="true"],.skip-link{color:#060b14}
+  .method-stage{color-scheme:light;--ink:#191713;--ink-2:#4a463f;--ink-3:#6e6963;--green:#2f5347;--paper:#fbfaf7;color:var(--ink)}
+  footer{background:var(--paper);color:var(--green);padding:40px 0;border-top:1px solid var(--rule)}
+  .brand i{box-shadow:0 0 12px var(--stamp)}
+  .brand{letter-spacing:-.02em;font-size:20px}
+  body::before{display:none}
+}
