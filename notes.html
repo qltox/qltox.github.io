@@ -10,35 +10,42 @@
 <meta property="og:site_name" content="QL.Tox">
 <meta property="og:title" content="笔记 · QL.Tox">
 <meta property="og:description" content="论文 Figure 复现、大样本文献与个体数据的可比性、读文献时错判的复盘。">
-<meta property="og:image" content="assets/dna.webp">
+<meta property="og:image" content="assets/neuron.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
+<script defer src="app.js"></script>
 </head>
-<body>
+<body class="reader neuron">
 <a class="skip-link" href="#main">跳到内容</a>
 
 <header>
   <div class="bar">
-    <a class="brand" href="index.html"><i></i>QL.Tox</a>
+    <a class="brand" href="index.html" aria-label="QL.Tox 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#50c9ff" stroke-width="3.3" stroke-linecap="round"><path d="M4 25C17 38 23 2 36 15M4 15C17 2 23 38 36 25" stroke="#eff9ff"/><path d="M9 16v8m5-7v6m12-6v6m5-7v8"/></svg>QL.Tox</a>
     <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
     <nav id="site-nav">
       <a href="index.html">首页</a>
       <a class="on" href="index.html#log">成长记录</a>
-      <a href="index.html#play">游乐场</a>
+      <a href="index.html#atlas">生命图鉴</a>
     </nav>
+    <button id="motion" title="暂停动效" aria-label="暂停动效"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap art">
-    <div class="kicker"><span>笔记 · 文献与复现</span><em></em></div>
-    <h1 class="page-title">把过程记下来，半年后还能看懂</h1>
-    <p class="page-lede">和两篇研究用同一张记录卡，只是问题更小：一次失败的排查、一张图怎么画、一篇文献怎么读。</p>
+  <div class="cover">
+    <div class="photograph" aria-hidden="true"><img src="assets/neuron.webp" alt=""><div class="dust"></div></div>
+    <div class="wrap art">
+    <div class="kicker"><span>FIELD NOTES &nbsp; / &nbsp; 笔记 · 文献与复现</span></div>
+    <h1>把过程记下来，<br>半年后还能看懂</h1>
+    <p class="page-lede">一次没对上的复现，一个关于尺度的疑问，还有三处读错的地方。</p>
+    </div>
   </div>
 
-  <div class="wrap">
+  <div class="wrap notebook">
     <div class="read">
 
       <article class="entry" id="note-1">
@@ -131,11 +138,14 @@
         <a href="research/white-stork.html"><span class="d">去看研究 →</span><span class="t">四只东方白鹳的迁徙轨迹与越冬保护</span></a>
       </div>
     </div>
+    <aside class="rail"><div class="box"><span class="lb">笔记索引</span>
+      <ol><li><a href="#note-1">01　复现一张图</a></li><li><a href="#note-2">02　样本的尺度</a></li><li><a href="#note-3">03　读错的三处</a></li></ol>
+    </div></aside>
   </div>
 </main>
 
 <footer><div class="wrap"><a href="index.html#log">← 返回成长记录</a></div></footer>
 
-<script src="app.js"></script>
+
 </body>
 </html>

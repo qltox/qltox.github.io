@@ -6,7 +6,7 @@ button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-ac
 button{background:none;border:0;padding:0}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
-header,.tools,nav,.brand,#audio,#audio i,.actions,.pill,.bottom,.scroll,.switcher,.count,.eyebrow,article a,.stats,footer{display:flex;align-items:center}
+header,.tools,nav,.brand,#audio,#audio i,.actions,.pill,.bottom,.scroll,.switcher,.count,.eyebrow,article a,footer{display:flex;align-items:center}
 header{position:fixed;inset:0 0 auto;z-index:9;height:86px;padding:0 var(--edge);justify-content:space-between;transition:.35s;background:linear-gradient(#01050c99,transparent)}
 header.solid{height:70px;background:#030712ec;box-shadow:0 1px #ffffff12;backdrop-filter:blur(14px)}
 .brand{font-weight:bold;font-size:23px;letter-spacing:-1px;gap:9px}
@@ -29,12 +29,12 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:0;left:calc(50% - 
 #motion svg{width:17px;stroke-width:2.5}
 #motion:hover,.switcher button:hover,.pill:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 25px #38bfff24}
 #home{height:100vh;height:100svh;min-height:580px;isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:center}
-.scenes,.scenes:after,canvas,.scenes img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scenes,.scenes:after,#home canvas,.scenes img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scenes{z-index:-2}
 .scenes img{object-fit:cover;object-position:54% 50%;opacity:0;transition:opacity .8s}
 .scenes img.active{opacity:1}
 .scenes:after{content:"";background:linear-gradient(90deg,#01040bd9,rgba(2,5,11,.78) 25%,transparent 57%),linear-gradient(0deg,#02050b 0%,#02050b35 19%,transparent 38%,transparent 75%,#02050b5e)}
-canvas{z-index:-1}
+#home canvas{z-index:-1}
 .intro{margin:1.5vh 0 0 9vw}
 .eyebrow,small{font:600 12px var(--mono);letter-spacing:.17em;color:var(--accent);gap:14px}
 .eyebrow:before{content:"";width:34px;height:2px;background:currentColor;box-shadow:0 0 12px currentColor}
@@ -75,16 +75,6 @@ article a{gap:12px;margin-top:36px;width:fit-content}
 article a:hover{gap:22px}
 .visual{position:absolute;right:2%;top:0;height:100%;width:45%;z-index:-1}
 .visual svg{width:100%;height:100%;stroke-width:1;filter:drop-shadow(0 0 5px rgba(var(--tone),.5))}
-#play{border-top:1px solid #ffffff20;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:6%;padding:12vh 0 9vh;min-height:83vh}
-.stats{gap:34px;margin:28px 0;color:#b7cada}
-.stats b{color:white;font:22px var(--mono);margin-left:8px}
-#status{margin-top:15px;min-height:32px;color:var(--accent)}
-#board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tile{border-radius:16px;aspect-ratio:1;border:1px solid #263952;background:linear-gradient(145deg,#14263e,#070e1b);color:#5585ae;display:grid;place-items:center;transition:.3s;position:relative}
-.tile:hover{border-color:var(--accent)}
-.tile svg{width:50%;height:50%;stroke-width:1.25}
-.tile.open{background:#102a3f;color:white;transform:rotateY(360deg)}
-.tile.matched{background:#082023;color:#6deedc;border-color:#226467}
 footer{border-top:1px solid #ffffff20;padding:32px 0 44px;justify-content:space-between;font:14px var(--mono);color:#a9b6cb}
 @media(max-aspect-ratio: 1/1){
  .scenes img{object-position:58% center}
@@ -98,8 +88,6 @@ footer{border-top:1px solid #ffffff20;padding:32px 0 44px;justify-content:space-
  nav a{font-size:14px}
  #audio span{display:none}
  .tools{gap:13px}
- #play{grid-template-columns:1fr;gap:15px;padding:65px 0}
- #board{max-width:520px;width:100%;margin:auto}
  article{padding:32px}
  article p{max-width:68%}
  .visual{right:-12%;opacity:.58}
@@ -130,8 +118,6 @@ footer{border-top:1px solid #ffffff20;padding:32px 0 44px;justify-content:space-
  article a{margin-top:22px}
  h2{margin-bottom:32px}
  h3{margin:16px 0}
- #board{gap:8px}
- .tile{border-radius:12px}
 }
 @media(max-width:550px){
  .brand{font-size:0}

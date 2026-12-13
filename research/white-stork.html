@@ -10,31 +10,37 @@
 <meta property="og:site_name" content="QL.Tox">
 <meta property="og:title" content="四只东方白鹳的迁徙轨迹与越冬保护 · QL.Tox">
 <meta property="og:description" content="四只东方白鹳 2025—2026 年度周期的迁徙轨迹、家域，以及越冬期有多少时间待在保护区里面。">
-<meta property="og:image" content="../assets/dna.webp">
+<meta property="og:image" content="../assets/stork.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="research.css">
 <link rel="stylesheet" href="../reading.css">
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<script defer src="../app.js"></script>
 </head>
-<body>
+<body class="reader stork">
 <a class="skip-link" href="#main">跳到正文</a>
 
 <header>
   <div class="bar">
-    <a class="brand" href="../index.html"><i></i>QL.Tox</a>
+    <a class="brand" href="../index.html" aria-label="QL.Tox 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#50c9ff" stroke-width="3.3" stroke-linecap="round"><path d="M4 25C17 38 23 2 36 15M4 15C17 2 23 38 36 25" stroke="#eff9ff"/><path d="M9 16v8m5-7v6m12-6v6m5-7v8"/></svg>QL.Tox</a>
     <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
     <nav id="site-nav">
       <a href="../index.html">首页</a>
       <a class="on" href="../index.html#log">成长记录</a>
-      <a href="../index.html#play">游乐场</a>
+      <a href="../index.html#atlas">生命图鉴</a>
     </nav>
+    <button id="motion" title="暂停动效" aria-label="暂停动效"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap art">
-    <div class="kicker"><span>研究 01 · 保护生物学</span><em></em></div>
-    <h1>四只东方白鹳的迁徙轨迹与越冬保护</h1>
+  <div class="cover">
+    <div class="photograph" aria-hidden="true"><img src="../assets/stork.webp" alt=""><div class="dust"></div></div>
+    <div class="wrap art">
+    <div class="kicker"><span>FIELD STUDY &nbsp; / &nbsp; 研究 01 · 保护生物学</span></div>
+    <h1>四只东方白鹳的<br>迁徙轨迹与越冬保护</h1>
     <p class="lede">
       四只东方白鹳（<i>Ciconia boyciana</i>）在 2025—2026 年度周期里怎么走、在哪停、停的地方有没有被保护。
       这篇只算一件事：<b>它们有多少时间待在保护区里面</b>。
@@ -44,6 +50,7 @@
       <div><span class="k">周期</span><span class="v">2025-07 — 2026-07</span></div>
       <div><span class="k">方法</span><span class="v">核密度家域 · Albers 等积投影</span></div>
       <div><span class="k">状态</span><span class="v">四只跑通，等扩样本</span></div>
+    </div>
     </div>
   </div>
 
@@ -80,7 +87,7 @@
           </thead>
           <tbody>
             <tr><td>05 号</td><td class="num">8.3%</td><td class="num">9%</td><td class="num">11%</td><td>三项接近（基准个体）</td></tr>
-            <tr><td>15 号</td><td class="num">19.1%</td><td class="num">24%</td><td class="num">20%</td><td>三项都最高</td></tr>
+            <tr><td>15 号</td><td class="num">19.1%</td><td class="num">24%</td><td class="num">20%</td><td>时间与核心区占比最高</td></tr>
             <tr><td>17 号</td><td class="num">6.3%</td><td class="num">9%</td><td class="num">2%</td><td>核心活动区几乎在区外</td></tr>
             <tr><td>19 号</td><td class="num">15.8%</td><td class="num">33%</td><td class="num">11%</td><td>家域铺得开，时间没跟上</td></tr>
             <tr class="mean"><td>均值</td><td class="num">≈12%</td><td class="num">≈19%</td><td class="num">≈11%</td><td>三个数不能互相替代</td></tr>
@@ -202,7 +209,7 @@
       </div>
     </div>
 
-    <aside class="rail reveal">
+    <aside class="rail">
       <div class="box">
         <span class="lb">本页目录</span>
         <ol>
@@ -228,6 +235,6 @@
 
 <footer><div class="wrap"><a href="../index.html#log">← 返回成长记录</a></div></footer>
 
-<script src="../app.js"></script>
+
 </body>
 </html>

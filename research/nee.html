@@ -10,31 +10,37 @@
 <meta property="og:site_name" content="QL.Tox">
 <meta property="og:title" content="一篇 NEE 论文的复现式精读 · QL.Tox">
 <meta property="og:description" content="把一篇 NEE 论文 Figure 1b 的三个估计值用公开数据重算一遍：差四成，差在哪，为什么只能叫近似复现。">
-<meta property="og:image" content="../assets/dna.webp">
+<meta property="og:image" content="../assets/flock.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="research.css">
 <link rel="stylesheet" href="../reading.css">
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<script defer src="../app.js"></script>
 </head>
-<body>
+<body class="reader flock">
 <a class="skip-link" href="#main">跳到正文</a>
 
 <header>
   <div class="bar">
-    <a class="brand" href="../index.html"><i></i>QL.Tox</a>
+    <a class="brand" href="../index.html" aria-label="QL.Tox 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#50c9ff" stroke-width="3.3" stroke-linecap="round"><path d="M4 25C17 38 23 2 36 15M4 15C17 2 23 38 36 25" stroke="#eff9ff"/><path d="M9 16v8m5-7v6m12-6v6m5-7v8"/></svg>QL.Tox</a>
     <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
     <nav id="site-nav">
       <a href="../index.html">首页</a>
       <a class="on" href="../index.html#log">成长记录</a>
-      <a href="../index.html#play">游乐场</a>
+      <a href="../index.html#atlas">生命图鉴</a>
     </nav>
+    <button id="motion" title="暂停动效" aria-label="暂停动效"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap art">
-    <div class="kicker"><span>研究 02 · 生态学文献</span><em></em></div>
-    <h1>一篇 NEE 论文的复现式精读</h1>
+  <div class="cover">
+    <div class="photograph" aria-hidden="true"><img src="../assets/flock.webp" alt=""><div class="dust"></div></div>
+    <div class="wrap art">
+    <div class="kicker"><span>DATA STUDY &nbsp; / &nbsp; 研究 02 · 生态学文献</span></div>
+    <h1>一篇 NEE 论文的<br>复现式精读</h1>
     <p class="lede">
       论文 Figure 1b 给了三个数，都是「每年提前多少天」。我想知道：<b>用公开数据，我能不能算出一样的数</b>。
       算不出来，是数据的问题，还是我没读懂。
@@ -44,6 +50,7 @@
       <div><span class="k">数据</span><span class="v">论文公开数据</span></div>
       <div><span class="k">方法</span><span class="v">近似复现 · MCMCglmm 三部件</span></div>
       <div><span class="k">状态</span><span class="v">一个数对齐，其余还在查</span></div>
+    </div>
     </div>
   </div>
 
@@ -104,7 +111,7 @@
         也有三处接不上：因变量不一样（种群趋势 vs 在保护区里待几天）；论文只有日期没有坐标，我有坐标但只有四只；两边对「到达日期」的定义也不同。
       </p>
       <p>
-        最开始以为是缺了系统发育那一条才对不上。后来另算五种不依赖模型的算法才发现：同一份数据，总体值从 −0.065 到 −0.272 天/年，差出一倍多。最接近刊出值的是「每个研究等权」，记录数中位数只有 6 条，最多的研究却有 264 条，混合模型会把研究内重复压掉，权重自然往「每个研究算一个点」那边滑。
+        最开始以为是缺了系统发育那一条才对不上。后来另算五种不依赖模型的算法才发现：同一份数据，总体值从 −0.065 到 −0.272 天/年，最大绝对值约为最小值的四倍。最接近刊出值的是「每个研究等权」，记录数中位数只有 6 条，最多的研究却有 264 条，混合模型会把研究内重复压掉，权重自然往「每个研究算一个点」那边滑。
       </p>
       <p>
         「权重怎么给」不是技术细节，它决定结论长什么样。
@@ -136,7 +143,7 @@
       </div>
     </div>
 
-    <aside class="rail reveal">
+    <aside class="rail">
       <div class="box">
         <span class="lb">本页目录</span>
         <ol>
@@ -162,6 +169,6 @@
 
 <footer><div class="wrap"><a href="../index.html#log">← 返回成长记录</a></div></footer>
 
-<script src="../app.js"></script>
+
 </body>
 </html>

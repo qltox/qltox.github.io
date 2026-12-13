@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QL.Tox · 生命科学与成长记录</title>
-<meta name="description" content="在 QL.Tox 的个人空间，读迁徙生态笔记，玩生物翻牌，记录成长。">
+<meta name="description" content="在 QL.Tox 的个人空间，读迁徙生态笔记，看动态生命图鉴，记录成长。">
 <meta name="theme-color" content="#02050b">
 <meta property="og:image" content="https://qltox.github.io/assets/dna.webp">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="home.css">
-<script src="home.js" defer></script>
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
+<script defer src="home.js"></script>
+<script defer src="atlas.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="#home" aria-label="QL.Tox 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#50c9ff" stroke-width="3.3" stroke-linecap="round"><path d="M4 25C17 38 23 2 36 15M4 15C17 2 23 38 36 25" stroke="#eff9ff"/><path d="M9 16v8m5-7v6m12-6v6m5-7v8"/></svg>QL.Tox</a>
-  <nav aria-label="主导航"><a href="#home" aria-current="location">首页</a><a href="#log">成长记录</a><a href="#play">游乐场</a></nav>
+  <nav aria-label="主导航"><a href="#home" aria-current="location">首页</a><a href="#log">成长记录</a><a href="#atlas">生命图鉴</a></nav>
   <div class="tools">
     <button id="audio" title="切换音效" aria-label="音效" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>音效 OFF</span></button>
     <button id="motion" title="暂停动效" aria-label="暂停动效"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
@@ -34,7 +37,7 @@
       <p>探索生命科学，记录每一次成长。</p>
       <div class="actions">
         <a class="pill primary" href="#log">成长记录 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a class="pill" href="#play"><svg viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 7l.6 3.5c.4 3-2.3 4-4 2L15 16H9l-2.6 2.5c-1.7 2-4.4 1-4-2L3 13c1-5 2-7 5-7Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg> 游乐场</a>
+        <a class="pill" href="#atlas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg> 生命图鉴</a>
       </div>
     </div>
     <div class="bottom">
@@ -74,17 +77,22 @@
       </article>
     </div>
   </section>
-  <section id="play" class="wrap">
-    <div class="play-copy">
-      <div class="eyebrow">PLAYGROUND</div>
-      <h2>游乐场</h2>
-      <h3>生物翻翻乐</h3>
-      <p>每次翻两张，找齐六对相同的生命图案。<br>看看最少几步能完成。</p>
-      <div class="stats"><span>步数 <b id="moves">0</b></span><span>最佳 <b id="best">—</b></span></div>
-      <button class="pill primary" id="restart">重新洗牌 <svg viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 7l.6 3.5c.4 3-2.3 4-4 2L15 16H9l-2.6 2.5c-1.7 2-4.4 1-4-2L3 13c1-5 2-7 5-7Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg></button>
-      <p role="status" id="status"></p>
+  <section id="atlas" class="wrap" aria-label="生命图鉴">
+    <div class="description">
+      <div class="eyebrow">LIFE ATLAS</div>
+      <h2>生命图鉴</h2>
+      <div class="choices" role="group" aria-label="选择观察对象">
+        <button aria-pressed="true">双螺旋</button><button aria-pressed="false">水母</button><button aria-pressed="false">神经元</button>
+      </div>
+      <div class="details" aria-live="polite">
+        <h3>旋转的阶梯</h3>
+        <p>沿着两条交错的链往上看，每一级横档都是一对碱基。转动模型，看看平面上的梯子怎样绕成双螺旋。</p>
+      </div>
     </div>
-    <div id="board" role="group" aria-label="翻牌区"></div>
+    <div class="lens">
+      <canvas id="model" tabindex="0" role="slider" aria-label="旋转艺术模型" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+      <span>左右拖动旋转 · 艺术示意</span>
+    </div>
   </section>
 </main>
 <footer class="wrap"><span>© 2026 QL.Tox</span><a href="#home">回到顶部 ↑</a></footer>
